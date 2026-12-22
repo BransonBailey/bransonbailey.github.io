@@ -1,11 +1,16 @@
-# Refreshes the About page bookshelf from Goodreads once a day (and on demand from the Actions tab).
+# Refreshes the About page bookshelf every 12 hours from Goodreads: "Now reading" from the public profile, "Recently
+# finished" from the public embed widgets. books/finished.json (import_export.py) supplies finish dates for the yearly
+# count, so a push touching it rebuilds too. Also runnable on demand from the Actions tab.
 # Commits only when the shelf actually changed, then asks Pages to rebuild.
 name: Update bookshelf
 
 on:
   schedule:
-    - cron: "17 10 * * *" # daily, ~6am Eastern
+    - cron: "17 10,22 * * *" # every 12 hours, ~6am and ~6pm Eastern
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [books/finished.json]
 
 permissions:
   contents: write
