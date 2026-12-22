@@ -50,7 +50,7 @@ Pages reference assets with a cache-busting query string (`style.css?v=20261014h
 
 ## 3. Gotham palette
 
-The word "Gotham" does not appear anywhere in the repo, so the palette name is taken from the card, not from the code. The colours below are the CSS variables in `:root` at the top of `style.css`. `ncl/index.html` defines no colours itself; it uses `style.css`. Names are the CSS variable names. Usage was read from selectors in `style.css` and is a summary, not an exhaustive list.
+The word "Gotham" does not appear anywhere in the repo, so the palette name comes from the project brief, not from the code. The colours below are the CSS variables in `:root` at the top of `style.css`. `ncl/index.html` defines no colours itself; it uses `style.css`. Names are the CSS variable names. Usage was read from selectors in `style.css` and is a summary, not an exhaustive list.
 
 | Name | Value | Where it is used |
 | --- | --- | --- |
@@ -79,13 +79,19 @@ Literal colours outside the variables (not part of the named set; purpose partly
 | `#262626` | `projects/index.html` cartridge SVGs | Not a variable; name unclear |
 | Many portrait colours (`#f6f1ea`, `#cd9a77`, ...) | `index.html` avatar SVG | Pixel-art portrait only; not the palette |
 
-`favicon.svg` uses `#0a0a0a`, `#8abeb7` and `#ffd700`. Which of these colours the card calls "Gotham" beyond the variable set above is not stated in the repo.
+`favicon.svg` uses `#0a0a0a`, `#8abeb7` and `#ffd700`. Which of these colours count as "Gotham" beyond the variable set above is not stated in the repo.
 
 ## 4. Engineering log
 
 ### 2026-12-22
 
-- Created `docs/ENGINEERING.md`.
+- Decisions: created `docs/ENGINEERING.md` as a reference note plus dated log; palette documented from `style.css` `:root` variables because "Gotham" is not defined in the repo.
+- Risks: the repo root is the published site, so this file is public once merged; keep env var values and infra details out of `docs/`.
+- Next steps: (see list below)
 
 ### Next steps
+
+- Reword done, ready for PR.
+- Add `.github/workflows/bookshelf.yml` hardening as a separate card (pin actions to commit SHAs, scope write permissions to the job).
+- Decide whether `--blue-hi` and `--purple` (unused CSS variables) should be removed.
 
